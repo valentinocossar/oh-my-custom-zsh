@@ -2,10 +2,10 @@
 ansible-core = { version = "2.22", uvx = "true", uvx_args = "--with ansible,passlib,bcrypt,jmespath,netaddr,cryptography" }
 bun = "1.4"
 go = "1.27"
-node = "24"
-opentofu = "1.12"
-pipx = "1.16"
-"pipx:poetry" = "2.4"
+node = "26"
+opentofu = "1.13"
+pipx = "1.19"
+"pipx:poetry" = "2.5"
 python = "3.14"
 uv = "latest"
 
