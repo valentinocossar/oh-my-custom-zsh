@@ -1,5 +1,5 @@
 [tools]
-ansible-core = { version = "2.21", uvx = "true", uvx_args = "--with ansible,passlib,bcrypt,jmespath,netaddr,cryptography" }
+ansible-core = { version = "2.22", uvx = "true", uvx_args = "--with ansible,passlib,bcrypt,jmespath,netaddr,cryptography" }
 bun = "1.4"
 go = "1.27"
 node = "24"
