@@ -77,6 +77,20 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in ~/path/to/ssh-backup.tar.gz
 
 Decryption must use the same cipher and `-iter` value. A wrong password fails with `bad decrypt`.
 
+### TablePro
+
+Export the app settings:
+
+```bash
+defaults export com.TablePro ~/Library/Mobile\ Documents/com~apple~CloudDocs/App/TablePro/com.TablePro.plist
+```
+
+Import them while TablePro is closed:
+
+```bash
+defaults import com.TablePro ~/Library/Mobile\ Documents/com~apple~CloudDocs/App/TablePro/com.TablePro.plist
+```
+
 ## Authors
 
 - [Valentino](https://github.com/valentinocossar)

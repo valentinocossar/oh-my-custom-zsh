@@ -26,5 +26,6 @@ print_step "Starting Oh My Custom Zsh setup..."
 ./scripts/install_claude_skills.sh
 ./scripts/set_macos_defaults.sh || true
 ./scripts/set_app_shortcuts.sh
+./scripts/setup_tablepro_backup.sh
 
 print_success "Setup completed successfully! Please start a new terminal session to apply changes."
