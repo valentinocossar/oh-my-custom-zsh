@@ -82,13 +82,13 @@ Decryption must use the same cipher and `-iter` value. A wrong password fails wi
 Export the app settings:
 
 ```bash
-defaults export com.TablePro ~/Library/Mobile\ Documents/com~apple~CloudDocs/App/TablePro/com.TablePro.plist
+defaults export com.TablePro ~/Library/Mobile\ Documents/com~apple~CloudDocs/Apps\ Config/TablePro/com.TablePro.plist
 ```
 
 Import them while TablePro is closed:
 
 ```bash
-defaults import com.TablePro ~/Library/Mobile\ Documents/com~apple~CloudDocs/App/TablePro/com.TablePro.plist
+defaults import com.TablePro ~/Library/Mobile\ Documents/com~apple~CloudDocs/Apps\ Config/TablePro/com.TablePro.plist
 ```
 
 ## Authors

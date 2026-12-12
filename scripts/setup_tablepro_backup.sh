@@ -6,7 +6,7 @@ set -e
 source "$(dirname "$0")/utils.sh"
 
 BACKUP_ROOT="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
-BACKUP_DIR="$BACKUP_ROOT/App/TablePro/Data"
+BACKUP_DIR="$BACKUP_ROOT/Apps Config/TablePro/Data"
 DATA_DIR="$HOME/Library/Application Support/TablePro"
 
 print_step "Setup TablePro backup..."
