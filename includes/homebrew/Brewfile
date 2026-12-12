@@ -75,8 +75,6 @@ brew "zoxide"
 brew "aovestdipaperino/tap/tokensave"
 # Local Laravel development environment for Linux and macOS
 brew "lerd-env/lerd/lerd"
-# Export photos from Apple Photos app and query the Photos database
-brew "rhettbull/osxphotos/osxphotos"
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
@@ -119,8 +117,8 @@ cask "shottr"
 cask "signal"
 # Music streaming service
 cask "spotify"
-# Native GUI tool for relational databases
-cask "tableplus"
+# Native database client for many database types
+cask "tablepro"
 # File transfer application
 cask "transmit"
 # Open-source code editor
