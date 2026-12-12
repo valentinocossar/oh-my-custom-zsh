@@ -1,6 +1,5 @@
 tap "aovestdipaperino/tap", trusted: true
 tap "lerd-env/lerd", trusted: true
-tap "rhettbull/osxphotos", "https://github.com/RhetTbull/homebrew-osxphotos", trusted: true
 # Search tool like grep, but optimized for programmers
 brew "ack"
 # Clone of cat(1) with syntax highlighting and Git integration
