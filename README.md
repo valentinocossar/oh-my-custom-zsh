@@ -47,7 +47,7 @@ Taps, formulae, casks and Mac App Store apps are declared in `includes/homebrew/
 
 Runtimes and their versions are declared in `includes/mise/mise.toml` (symlinked and installed by `setup.sh`). Edit the file to add or bump a tool, then run `mise install`.
 
-To bump everything at once, run `mise run bump`, a wrapper for `mise upgrade --bump` that skips `node` (pinned to a major, moved by hand to the next LTS).
+A daily LaunchAgent upgrades the tools within their pins every day at 21:00 and asks about new major versions. To be asked again about a version you ignored, delete its line from `~/.local/state/mise-upgrade/ignored`.
 
 ## Restore Claude Code sessions
 

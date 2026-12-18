@@ -21,6 +21,7 @@ print_step "Starting Oh My Custom Zsh setup..."
 ./scripts/install_homebrew_bundle.sh
 ./scripts/run_utiluti.sh
 ./scripts/run_mise_install.sh
+./scripts/setup_mise_upgrade_agent.sh
 ./scripts/install_composer_packages.sh
 ./scripts/install_claude_plugins.sh
 ./scripts/install_claude_skills.sh
