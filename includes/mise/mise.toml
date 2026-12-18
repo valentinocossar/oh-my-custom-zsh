@@ -25,7 +25,7 @@ trusted_config_paths = [
 COMPOSER_HOME = "{{ env.HOME }}/.composer"
 
 [tasks.bump]
-description = "Bump every tool; node and python only get patch upgrades within their pinned lines, moved by hand"
+description = "Bump every tool except node and python, which get patch upgrades only"
 run = [
   "mise upgrade --bump --exclude node --exclude python",
   "mise upgrade node python",
