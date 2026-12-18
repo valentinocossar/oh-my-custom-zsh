@@ -69,7 +69,9 @@ ln -sf "$HOME/.oh-my-custom-zsh/includes/ccstatusline/settings.json" "$HOME/.con
 # Create Claude config symbolic links
 print_log "Creating symbolic links for Claude config..."
 mkdir -p "$HOME/.claude"
-for f in CLAUDE.md settings.json hooks; do
+rm -f "$HOME/.claude/CLAUDE.md"
+ln -sf "$HOME/.oh-my-custom-zsh/includes/claude/global-instructions.md" "$HOME/.claude/CLAUDE.md"
+for f in settings.json hooks; do
   rm -f "$HOME/.claude/$f"
   ln -sfn "$HOME/.oh-my-custom-zsh/includes/claude/$f" "$HOME/.claude/$f"
 done

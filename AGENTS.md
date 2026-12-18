@@ -2,7 +2,7 @@
 
 ## Repo layout
 
-This file (repo-root `AGENTS.md`) is project instructions for *this* repo only, read by every assistant; do not add a repo-root `CLAUDE.md`, since Claude Code skips `AGENTS.md` when one exists. The global Claude Code config lives in `includes/claude/` (`CLAUDE.md`, `settings.json`, `hooks/`) and is symlinked into `~/.claude/` by `scripts/setup_symlinks.sh`. Do not confuse the two.
+This file (repo-root `AGENTS.md`) is project instructions for *this* repo only, read by every assistant; do not add a repo-root `CLAUDE.md`, since Claude Code skips `AGENTS.md` when one exists. The global Claude Code config lives in `includes/claude/` (`global-instructions.md`, linked as `~/.claude/CLAUDE.md` so AI config checks do not flag it as a project file; `settings.json`, `hooks/`) and is symlinked into `~/.claude/` by `scripts/setup_symlinks.sh`. Do not confuse the two.
 
 ## Package management
 
