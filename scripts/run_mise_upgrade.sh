@@ -72,6 +72,7 @@ fi
 print_step "Checking for new versions past the pins..."
 summary=""
 new_lines=()
+bumps=()
 use_args=()
 while read -r tool; do
   read -ra requested <<< "$(mise tool "$tool" --requested)"
@@ -85,6 +86,7 @@ while read -r tool; do
   print_log "$tool: $pinned -> $line"
   summary+="$tool $pinned → $line"$'\n'
   new_lines+=("$tool@$line")
+  bumps+=("$tool to $line")
   use_args+=("$tool@$line")
   # mise use writes only the versions it is given, so keep the older ones of a list
   if [ ${#requested[@]} -gt 1 ]; then
@@ -99,7 +101,9 @@ if [ ${#new_lines[@]} -eq 0 ]; then
   exit 0
 fi
 
-command="cd $REPO_DIR && mise use -g ${use_args[*]}"
+subject=$(printf '%s, ' "${bumps[@]}")
+subject="chore(mise): bump ${subject%, }"
+command="cd $REPO_DIR && mise use -g ${use_args[*]} && git commit -m '$subject' -- includes/mise/mise.toml && git push"
 case "$(ask_about_new_lines "$summary" "$command")" in
   "Open in iTerm2")
     open_in_iterm "$command"
