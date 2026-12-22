@@ -5,8 +5,10 @@ go = "1.27"
 node = "26"
 opentofu = "1"
 pipx = "1"
+"pipx:ansible-lint" = "26.11"
 "pipx:poetry" = "2"
-python = "3.14"
+"pipx:yamllint" = "1"
+python = "3.15"
 uv = "latest"
 
 [settings]
