@@ -49,6 +49,13 @@ Runtimes and their versions are declared in `includes/mise/mise.toml` (symlinked
 
 A daily LaunchAgent upgrades the tools within their pins every day at 21:00 and asks about new major versions. To be asked again about a version you ignored, delete its line from `~/.local/state/mise-upgrade/ignored`.
 
+A new Python minor also reinstalls the global `pipx:` tools and prunes the old Python. If the reinstall fails, the chain stops and the old version stays: revert, then reinstall the tools.
+
+```bash
+git checkout includes/mise/mise.toml
+mise ls --current --json | jq -r 'keys[] | select(startswith("pipx:"))' | xargs mise install -f
+```
+
 ## Restore Claude Code sessions
 
 Reopens the Claude Code sessions left open by a closed terminal or a reboot, as new tabs of the current iTerm2 window (or a new one if none is open). A Claude Code hook (`includes/claude/hooks/`) tracks every session in `~/.claude/active-sessions/` and forgets it on a deliberate exit: `/exit`, `/quit`, `/clear`, Ctrl+D or Ctrl+C pressed twice. Closing the window keeps it.
