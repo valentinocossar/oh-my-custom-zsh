@@ -16,6 +16,9 @@ alias rmds="find . -name '*.DS_Store' -type f -delete"
 alias rmt="trash"
 alias weight="tree -a --du -sh"
 
+# Homebrew
+alias brewup="brew update && brew upgrade && brew cleanup && brew doctor"
+
 # Git
 alias uncommit="git reset --soft HEAD~1"
 
