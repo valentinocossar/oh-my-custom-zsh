@@ -103,7 +103,15 @@ fi
 
 subject=$(printf '%s, ' "${bumps[@]}")
 subject="chore(mise): bump ${subject%, }"
-command="cd $REPO_DIR && mise use -g ${use_args[*]} && git commit -m '$subject' -- includes/mise/mise.toml && git push"
+reinstall=""
+cleanup=""
+# pipx venvs stay on the old Python minor until reinstalled
+if [[ " ${new_lines[*]}" == *" python@"* ]]; then
+  cleanup=" && mise prune python"
+  pipx_tools=$(mise ls --current --json | jq -r '[keys[] | select(startswith("pipx:"))] | join(" ")')
+  [ -n "$pipx_tools" ] && reinstall=" && mise install -f $pipx_tools"
+fi
+command="cd $REPO_DIR && mise use -g ${use_args[*]}$reinstall && git commit -m '$subject' -- includes/mise/mise.toml && git push$cleanup"
 case "$(ask_about_new_lines "$summary" "$command")" in
   "Open in iTerm2")
     open_in_iterm "$command"
