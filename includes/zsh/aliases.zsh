@@ -17,7 +17,7 @@ alias rmt="trash"
 alias weight="tree -a --du -sh"
 
 # Homebrew
-alias brewup="brew update && brew upgrade && brew cleanup && brew doctor"
+alias brewup="brew update && brew upgrade --yes && brew cleanup && brew doctor"
 
 # Git
 alias uncommit="git reset --soft HEAD~1"
