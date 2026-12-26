@@ -19,7 +19,9 @@ osascript -e 'tell application "System Settings" to quit' || true
 ###############################################################################
 
 # Mute the startup chime
-sudo nvram SystemAudioVolume=" " || print_warn "Skipped startup chime mute (needs sudo)"
+if [[ "$(nvram StartupMute 2>/dev/null)" != *"%01" ]]; then
+  sudo nvram StartupMute=%01 || print_warn "Skipped startup chime mute (needs sudo)"
+fi
 
 # Expand save panel by default
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
